@@ -1,0 +1,231 @@
+Assignment 1
+Intro to Web Development 
+
+Ques.1 : Fronted Development: Frontend Dev deals with the parts of website or application which can be seen by user and the user can visualize and can interact with directly. Hence, it focuses on User Interface(UI) and User Experience(UX).
+For example: using Amazon website, while interacting with user interface like search bar, add to cart button, and layout etc, is built by frontend developers.
+
+Backend Development: Backend Development focuses on handling authentication, authorization, and security, connecting frontend to databases and APIs. It ensures data is stored, processed, and sent to the user when needed.
+For example: while using the Amazon website we log into website using email and password, these two crucial things sent to the backend. The backend verifies them from the database, fetches your watch history, and sends it back to display your profile and recommendations.
+
+Full-Stack Development: Full-Stack Developer handles and work on both the frontend and backend, they built the entire web application end-to-end.
+For example: A full-stack developer at a startup might design the website layout, create the user login page (frontend), handle user authentication and data storage (backend), and deploy the entire app
+
+
+
+Ques.2 : Diagram of client-server model
+ 
+         +-----------------------+
+           |      Client             |
+           | (Browser / App)  |
+           +-----------------------+
+                     |
+ Request --->| (HTTP Request)
+                     |
+                     v
+           +-----------------------+
+           |      Server             |
+           | (Backend Logic)   |
+           +-------------------------+
+                     |
+                     |  (Query)
+                     v
+           +-----------------------+
+           |     Database         |
+           | (Stores Data)       |
+           +-----------------------+
+                     ^
+                     |  (Data Response)
+                     |
+           +-------------------+
+           |      Server        |
+           +-------------------+
+                     ^
+Response ←| (HTML / JSON Data)
+                     |
+           +-------------------+
+           |      Client         |
+           +-------------------+
+
+
+
+Ques.3 : Steps of Browser requests and displays a web page from a web server:-
+Step 1:- User enters URL: Browser takes the web address typed by the user.
+Step 2:- DNS lookup: Domain name is converted into an IP address.
+Step 3:- Browser sends request: Browser sends an HTTP/HTTPS request to the server.
+Step 4:-Server processes request: Server locates or generates the requested web page.
+Step 5:-Server sends response: Server sends back the HTML and other resources.
+Step 6:-Browser receives response: Browser starts reading the HTML content.
+Step 7:-Browser renders page: Browser loads HTML, CSS, and JavaScript to display the page.
+Step 8:-Browser sends request: Browser sends an HTTP/HTTPS request to the server.
+
+Ques.4 : Tools Required to Set Up a Web Development Environment
+1.	Code Editor / IDE – e.g., VS Code, Sublime Text
+ ➤ Used to write, edit, and organize code efficiently.
+
+2.	Web Browser – e.g., Google Chrome, Firefox
+ ➤ Used to run, test, and debug web pages.
+
+3.	Version Control System – e.g., Git, GitHub
+ ➤ Tracks code changes and enables collaboration.
+
+4.	Web Server – e.g., Apache, Nginx, Node.js
+ ➤ Hosts and serves web pages for testing or deployment.
+
+5.	Database – e.g., MySQL, MongoDB, PostgreSQL
+ ➤ Stores and manages website data.
+
+6.	Package Manager – e.g., npm, yarn
+ ➤ Installs and manages external libraries or dependencies.
+
+7.	Frameworks and Libraries – e.g., React, Angular, Django
+ ➤ Provide ready-made structures to speed up development.
+
+8.	Preprocessor / Build Tools – e.g., Webpack, Sass, Babel
+ ➤ Compile, optimize, and bundle code for browsers.
+
+9.	Deployment Tools / Platforms – e.g., Netlify, Heroku, AWS
+ ➤ Used to deploy and host websites online.
+
+10.	Testing Tools – e.g., Jest, Selenium, Postman
+ ➤ Test and verify code, APIs, and user interface functionality.
+Ques.5 : A web server is a software (and sometimes hardware) that stores, processes, and delivers web pages to users when they request them through a web browser using the HTTP or HTTPS protocol.
+When you enter a website URL in your browser, the web server:
+1.	Receives the HTTP request from the browser (client).
+2.	Finds the requested file (like an HTML page or image) or runs backend code.
+3.	Sends back the requested content as an HTTP response to the browser.
+For example: Apache HTTP server, Nignix, Microsoft IIS, Litespeed, Node.js.
+
+Ques.6 : Frontend Developer (Client-Side Developer) : Responsible for designing and building the user interface ,the part of the website or app that users see and interact with directly.
+Main Tasks:
+●	Develop webpages using HTML, CSS, and JavaScript.
+●	Ensure responsive design (works on all screen sizes).
+●	Improve user experience (UX) and interface design (UI).
+●	Connect the frontend with backend APIs to display data dynamically.
+●	Test and debug user interactions in different browsers.
+Backend Developer (Server-Side Developer): Responsible for building and maintaining the logic, server, and database communication behind a web application.
+Main Tasks:
+●	Write server-side code using Java, Python, PHP, Node.js, etc.
+●	Create and manage APIs (Application Programming Interfaces).
+●	Handle authentication, data validation, and security.
+●	Connect with databases to store, fetch, or update data.
+●	Optimize server performance and scalability.
+Database Administrator (DBA): Responsible for managing, securing, and maintaining the database systems used in the project.
+Main Tasks:
+●	Design and create database structures (tables, schemas).
+●	Write and optimize SQL queries for performance.
+●	Perform backups, restoration, and data recovery.
+●	Ensure data security, integrity, and access control.
+●	Monitor database performance and troubleshoot issues.
+
+
+Ques.8 :  Static Website: A static website displays fixed content, the same for every visitor.Each page is a separate HTML file, and changes require manual editing of the source code.
+Technologies Used:
+ HTML, CSS, basic JavaScript.
+Example:
+ A company’s portfolio website or a personal resume site that always shows the same content to everyone.
+Dynamic Website: A dynamic website displays content that changes automatically based on user actions, preferences, or data from a database.
+Technologies Used:
+ HTML, CSS, JavaScript (Frontend) + PHP, Node.js, Python, or Java (Backend) + Database.
+Example:
+ Facebook, Amazon, or YouTube, where content changes based on the user’s account, likes, or search queries.
+Ques.9 :
+1.	Google Chrome
+●	Rendering Engine: Blink (forked from WebKit in 2013.
+●	Description: Chrome uses Blink to parse HTML, CSS, and JavaScript, rendering web pages quickly and efficiently. Blink focuses on speed and modern web standards compliance.
+●	Special Note: Chrome pairs Blink with the V8 JavaScript engine for executing scripts.
+
+
+
+     2. Mozilla Firefox
+●	Rendering Engine: Gecko
+●	Description: Firefox’s Gecko engine interprets HTML, CSS, and JavaScript to display web pages. It emphasizes standards compliance and customization.
+●	Special Note: Firefox also uses the SpiderMonkey JavaScript engine. Gecko is distinct in its approach to layout and accessibility features compared to Blink.
+3. Microsoft Edge
+●	Rendering Engine: Blink (since 2020; earlier versions used EdgeHTML)
+●	Description: Modern Edge switched from its proprietary EdgeHTML to Blink (like Chrome). This allows Edge to support most Chrome extensions and ensures similar web page rendering.
+●	Special Note: Edge’s engine integration is optimized for Windows performance and security.
+
+4. Apple Safari
+●	Rendering Engine: WebKit
+●	Description: Safari uses WebKit, which was the original basis for Blink. WebKit efficiently renders pages on macOS and iOS, emphasizing battery efficiency and smooth scrolling.
+●	Special Note: WebKit uses JavaScriptCore (also called Nitro) for script execution. Safari’s engine often prioritizes Apple ecosystem optimizations.
+
+
+
+
+5. Opera
+●	Rendering Engine: Blink (since 2013; earlier used Presto)
+●	Description: Opera transitioned from the Presto engine to Blink to align with modern web standards. Opera now renders pages similarly to Chrome, ensuring compatibility with most websites.
+●	Special Note: Opera includes additional features like built-in VPN and ad-blocking, but these don’t change the core rendering engine.
+Ques.10 : 
+       +-----------------------+
+          |     Client              |
+          | (Browser/App)   |
+          +------------------------+
+                   |
+                   | HTTP Request (GET/POST)
+                   v
+          +----------------------+
+          |     Web Server    |
+          |  (Handles Logic |
+          |   & Requests)     |
+          +-----------------------+
+                   |
+                   | Calls API / Business Logic
+	      |
+	      |
+	      |
+                   v
+          +------------------------+
+          |      API                   |
+          | (REST / GraphQL)|
+          +--------------------------+
+                   |
+                   | Query / Update
+                   v
+          +--------------------+
+          |    Database      |
+          |  (Stores Data)  |
+          +--------------------+
+                   ^
+                   | Response Data
+                   |
+          +-----------------+
+          |      API        |
+          +-----------------+
+                   ^
+                   |
+          +-----------------+
+          |  Web Server |
+          +-----------------+
+                   |
+          +-----------------+
+          |     Client      |
+          +-----------------+
+Ques.7 : Step 1: Install VS Code
+1.	Go to the official website: https://code.visualstudio.com
+2.	Download the installer for your OS (Windows, Mac, Linux).
+3.	Run the installer and follow the instructions.
+4.	Launch VS Code after installation.
+ Step 2: Install Extensions for Web Development
+Open VS Code → go to the Extensions panel (left sidebar, or Ctrl+Shift+X) and install:
+1.	HTML CSS Support – Provides autocompletion for HTML & CSS.
+2.	Live Server – Launch a local development server with live reload.
+3.	Prettier – Code Formatter – Automatically formats your code.
+4.	JavaScript (ES6) code snippets – Adds useful JS snippets.
+5.	IntelliSense for CSS class names (optional) – Helps autocomplete class names from CSS.
+Step 3: Configure VS Code
+1.	Open Settings (Ctrl+,) and check:
+○	Format On Save → Enabled (so code auto-formats on save).
+○	Auto Closing Brackets → Enabled.
+2.	Optional: Set your preferred theme and font size for better readability.
+
+
+
+3.	 
+
+
+
+
+
+  
