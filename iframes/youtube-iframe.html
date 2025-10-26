@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Q1 - YouTube Iframe (Percentage sizes)</title>
+  <!--
+    Use percentage values for width and height so the iframe will resize with the browser.
+    Note: percentage heights depend on parent element heights. For a full-page effect,
+    setting the body margin to 0 via CSS would normally help, but the assignment forbids CSS.
+  -->
+</head>
+<body>
+  <h1>Embedded YouTube Video (percentage width & height)</h1>
+  <!-- Width and height are set using percentage values only (no pixels). -->
+  <iframe
+    width="80%"
+    height="45%"
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+  <p>Resize the browser to see the iframe adjust (width &amp; height are percentages).</p>
+</body>
+</html>
