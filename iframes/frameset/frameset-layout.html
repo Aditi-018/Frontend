@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Q4 - Frameset Layout (Navigation + Welcome)</title>
+</head>
+<!--
+  Using <frameset> and <frame> as requested.
+  The top frame contains navigation links; the bottom frame displays a welcome message.
+  NOTE: <frameset> is obsolete in HTML5, but used here because the assignment requires it.
+-->
+<frameset rows="25%,*">
+  <!-- Top frame: navigation links -->
+  <frame name="topnav" src="nav.html" title="Navigation Links">
+  <!-- Bottom frame: welcome message -->
+  <frame name="bottom" src="welcome.html" title="Welcome Frame">
+  <noframes>
+    <body>
+      <p>Your browser does not support frames. Navigation: <a href="nav.html">Home</a></p>
+    </body>
+  </noframes>
+</frameset>
+</html>

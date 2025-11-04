@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Q17 - form.html with iframe target</title>
+</head>
+<body>
+  <h1>Form that submits into an iframe</h1>
+
+  <!-- The form's target is the iframe named "resultFrame" -->
+  <form action="result.html" method="get" target="resultFrame">
+    <label>Enter something:<br>
+      <input type="text" name="sample" required>
+    </label>
+    <br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Result</h2>
+  <iframe name="resultFrame" title="Result Frame" width="80%" height="150" frameborder="1"></iframe>
+
+  <!--
+    Also create result.html (below) in the same folder.
+  -->
+</body>
+</html>

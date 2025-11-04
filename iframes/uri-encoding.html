@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Q16 - URI Encoding Demonstration</title>
+</head>
+<body>
+  <h1>URI Encoding</h1>
+  <p>Unencoded example (may break):</p>
+  <a href="https://example.com/search?query=HTML & CSS">Broken link (contains spaces &amp; unescaped &amp;)</a>
+
+  <p>Correct encoded version (space → %20, &amp; preserved as separator):</p>
+  <a href="https://example.com/search?query=HTML%20%26%20CSS">https://example.com/search?query=HTML%20%26%20CSS</a>
+
+  <p>Explanation: spaces are encoded as %20; ampersands used inside query values must be encoded as %26
+     if they are part of the value rather than a separator.</p>
+</body>
+</html>

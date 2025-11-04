@@ -1,0 +1,67 @@
+/* q1.css */
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:system-ui,Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.site-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1rem 2rem;
+  background:#0b76d1;
+  color:#fff;
+}
+.site-header .nav a {
+  color:white;
+  margin-left:1rem;
+  text-decoration:none;
+}
+.main {
+  display:flex;
+  gap:2rem;
+  padding:2rem;
+  flex:1;
+  align-items:center;
+  justify-content:center;
+}
+.about {
+  flex:1;
+  min-width:220px;
+}
+.photo {
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.photo img {
+  max-width:100%;
+  height:auto;
+  border-radius:8px;
+}
+.site-footer {
+  text-align:center;
+  padding:1rem;
+  background:#f2f2f2;
+}
+
+/* responsive: stack vertically below 700px */
+@media (max-width:700px) {
+  .site-header {
+    flex-direction:column;
+    gap:.75rem;
+    align-items:center;
+  }
+  .main {
+    flex-direction:column;
+    padding:1rem;
+  }
+  .photo, .about {
+    width:100%;
+  }
+}
+

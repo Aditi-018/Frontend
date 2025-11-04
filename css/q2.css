@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{font-family:Georgia,serif;margin:0;color:#0b1220;background:#eef2f7}
+.wrap{max-width:1000px;margin:0 auto;padding:2rem}
+header{background:#0f172a;color:#fff;padding:1rem 0;position:sticky;top:0}
+header nav a{color:#cfe0ff;margin-left:1rem;text-decoration:none}
+
+
+main{display:block}
+.panel{min-height:60vh;display:flex;align-items:center}
+.panel .content{padding:3rem;border:1px solid rgba(0,0,0,0.04);background:rgba(255,255,255,0.6)}
+
+
+/* Full-width background color/image for each section (requirement) */
+.intro{background: url('https://via.placeholder.com/1200x800') center/cover no-repeat; background-attachment:fixed /* parallax-like */}
+.history{background:#fef3c7}
+.sights{background:linear-gradient(120deg, rgba(59,130,246,0.12), rgba(99,102,241,0.12)); background-attachment:fixed}
+
+
+/* linear gradient in one section (explicit) */
+.gradient{background:linear-gradient(90deg,#f97316 0%,#fb7185 100%);color:white}
+
+
+/* radial gradient in another */
+.radial{background:radial-gradient(circle at 20% 20%, rgba(99,102,241,0.85), rgba(59,130,246,0.55) 60%);color:white}
+
+
+/* spacing and borders */
+.content{border-radius:8px;padding:2rem;margin:1rem;border:1px solid rgba(0,0,0,0.06)}
+h1{font-size:2rem}
+h2{font-size:1.5rem;font-weight:700}
+
+
+/* headings size/weight variation */
+h1{font-size:2.25rem;font-weight:800}
+h2{font-size:1.5rem;font-weight:700}
+
+
+/* ensure clear sectioning */
+.panel + .panel{margin-top:1rem}
+
+
+footer{padding:1rem;text-align:center;background:#0b1220;color:#fff}
+/* end q2 */

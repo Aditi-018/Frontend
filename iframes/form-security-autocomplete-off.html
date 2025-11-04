@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Q19 - Form Security (autocomplete off)</title>
+</head>
+<body>
+  <h1>Secure Form Example</h1>
+  <form action="#" method="post" autocomplete="off">
+    <label>Username:<br>
+      <input type="text" name="username" required>
+    </label>
+    <br><br>
+    <label>Password:<br>
+      <input type="password" name="password" required>
+    </label>
+    <br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p>
+    Note: Turning off autocomplete can help prevent browsers from storing or auto-filling sensitive
+    information on shared machines, reducing the risk of unauthorized access. However, it can also
+    reduce user convenience. Strong server-side protections and HTTPS are still essential.
+  </p>
+</body>
+</html>

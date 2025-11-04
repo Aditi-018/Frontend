@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{font-family:Georgia,serif;background:#fff8f3;padding:2rem;color:#0b1220}
+.article{max-width:800px;margin:0 auto}
+.meta{color:#475569;margin-bottom:1.5rem}
+
+
+.content p{margin:1.25rem 0 /* consistent spacing between paragraphs (requirement) */}
+
+
+/* Style first letter larger */
+.content p::first-letter{font-size:2.4rem;float:left;margin-right:0.35rem;font-weight:700}
+
+
+/* Make first line bold */
+.content p::first-line{font-weight:700}
+
+
+/* mark styling */
+mark{background:#ffef9c;padding:0 0.15rem;border-radius:2px}
+
+
+/* blockquote emphasis: left border + background */
+blockquote{border-left:6px solid #f59e0b;background:rgba(245,158,11,0.06);padding:1rem 1rem;margin:1.5rem 0}
+blockquote p{margin:0;font-style:italic}

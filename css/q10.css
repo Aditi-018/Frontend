@@ -1,0 +1,109 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header sticky */
+header {
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+nav a {
+  color: white;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+
+.hero {
+  background: url("https://picsum.photos/1200/500") center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 10rem 1rem;
+  position: relative;
+}
+
+.hero h2 {
+  background: rgba(0,0,0,0.5);
+  display: inline-block;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+}
+
+/* About */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.about img {
+  max-width: 400px;
+  border-radius: 10px;
+}
+
+.services {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+  padding: 2rem;
+  background: linear-gradient(90deg, rgba(14,165,233,0.2), rgba(20,184,166,0.2));
+}
+
+.service {
+  background: #fff;
+  flex: 1;
+  text-align: center;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.contact {
+  padding: 2rem;
+  background: #f1f5f9;
+  text-align: center;
+}
+
+form {
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+
+input, textarea {
+  padding: .6rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background: #0f172a;
+  color: white;
+  padding: .7rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover { background: #1e293b; }
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #0f172a;
+  color: white;
+}
