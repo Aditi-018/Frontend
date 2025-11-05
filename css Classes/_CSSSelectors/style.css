@@ -1,0 +1,20 @@
+/* Element selector */
+p { color: #333; }
+
+/* Class selector */
+.highlight { color: blue; }
+
+/* ID selector */
+#unique { font-weight: bold; }
+
+/* Attribute selector */
+a[title] { text-decoration: underline; }
+
+/* Descendant combinator */
+ul li { list-style: square; }
+
+/* Child combinator */
+main > p { margin-bottom: 10px; }
+
+/* Adjacent sibling */
+p + a { color: green; }

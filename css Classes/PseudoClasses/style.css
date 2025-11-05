@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+.examples {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Pseudo-class examples */
+.link:hover {
+  color: red;
+}
+
+.btn:active {
+  background-color: teal;
+  color: white;
+}
+
+input:focus {
+  border: 2px solid blue;
+  outline: none;
+}
+
+.list li:nth-child(2) {
+  color: green;
+}

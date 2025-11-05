@@ -1,0 +1,33 @@
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.button-container {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+/* Button styles */
+.primary { background: royalblue; color: white; }
+.secondary { background: gray; color: white; }
+.outline { border: 2px solid royalblue; background: transparent; color: royalblue; }
+
+/* Hover & active effects */
+.btn:hover:not(:disabled) { transform: scale(1.05); }
+.btn:active { transform: scale(0.95); }
+
+/* Focus & disabled */
+.btn:focus { outline: 2px solid orange; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
