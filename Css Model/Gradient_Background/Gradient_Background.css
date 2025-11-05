@@ -1,0 +1,49 @@
+/* Gradient Background Webpage */
+/* Linear & Radial Gradients with Fixed Header & Footer */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+header, footer {
+  position: fixed;
+  width: 100%;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  padding: 1rem;
+  z-index: 10;
+}
+
+header { top: 0; }
+footer { bottom: 0; }
+
+main {
+  margin-top: 80px;
+  margin-bottom: 60px;
+}
+
+section {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Linear gradient section */
+.linear {
+  background: linear-gradient(135deg, #0077b6, #90e0ef);
+}
+
+/* Radial gradient with parallax-like effect */
+.radial {
+  background: radial-gradient(circle, #ffb703, #fb8500);
+  background-attachment: fixed;
+}

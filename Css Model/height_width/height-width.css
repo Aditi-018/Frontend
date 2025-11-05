@@ -1,0 +1,68 @@
+/* Demonstrates various units: px, %, vh, em, and min/max properties */
+/* Centered using Flexbox */
+
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: #f8f9fa;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+/* Box sizes and colors */
+.px {
+  width: 200px;
+  height: 150px;
+  background-color: #0077b6;
+}
+
+.percent {
+  width: 60%;
+  height: 25vh;
+  background-color: #ffb703;
+  min-width: 150px;
+  max-width: 600px;
+  overflow: auto;
+}
+
+.em {
+  width: 15em;
+  height: 8em;
+  background-color: #2a9d8f;
+}
+
+/* Responsive tweak */
+@media (max-width: 700px) {
+  .boxes {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,62 @@
+/* Demonstrating attribute, pseudo, and combinator selectors */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f1f5f9;
+}
+
+header, footer {
+  text-align: center;
+  background: #0077b6;
+  color: white;
+  padding: 1rem;
+}
+
+main {
+  padding: 2rem;
+}
+
+/* --- Attribute selectors --- */
+input[type="text"] {
+  border: 2px solid #0077b6;
+}
+
+a[href^="https"] {
+  color: green; /* links starting with https */
+}
+
+a[href^="http:"] {
+  color: red; /* links starting with http: */
+}
+
+/* --- Pseudo-classes --- */
+a:hover {
+  text-decoration: underline;
+}
+
+input:focus {
+  border-color: #ffb703;
+  outline: none;
+}
+
+/* nth-child pseudo-class */
+.fancy-list li:nth-child(odd) {
+  background: #e9ecef;
+}
+
+/* --- Pseudo-elements --- */
+.fancy-list li::before {
+  content: "• ";
+  color: #0077b6;
+}
+
+/* --- Combinators --- */
+section > h2 { /* Direct child */
+  color: #023e8a;
+}
+
+p + ul { /* Adjacent sibling */
+  border-top: 2px dashed #adb5bd;
+  padding-top: 0.5rem;
+}

@@ -1,0 +1,54 @@
+/* Borders and Padding Demonstration Page */
+/* Shows different border styles, rounded corners, padding values, and hover transition */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: #f4f7fa;
+  color: #222;
+}
+
+header, footer {
+  text-align: center;
+  background: #0077b6;
+  color: white;
+  padding: 1rem;
+}
+
+.box-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.box {
+  width: 180px;
+  height: 100px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+}
+
+/* Different border styles */
+.solid { border: 4px solid #333; }
+.dashed { border: 4px dashed #0077b6; }
+.double { border: 6px double #e63946; }
+.groove { border: 6px groove #2a9d8f; }
+
+/* Rounded corners and padding variations */
+.rounded { border: 4px solid #ffb703; border-radius: 15px; }
+.padded { border: 4px solid #6d6875; padding: 20px; }
+
+/* Hover effect */
+.box:hover {
+  border-color: #023e8a;
+  transform: scale(1.03);
+}

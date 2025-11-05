@@ -1,0 +1,48 @@
+/* Demonstrating font styles, spacing, and pseudo-elements */
+
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: #f8f9fa;
+  color: #212529;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+}
+
+header, footer {
+  text-align: center;
+  background: #0077b6;
+  color: white;
+  padding: 1rem;
+}
+
+main {
+  padding: 2rem;
+  text-align: justify;
+}
+
+/* Styling specific text elements */
+mark {
+  background-color: #ffb703;
+  color: #000;
+}
+
+strong {
+  color: #d00000;
+}
+
+em {
+  color: #0077b6;
+  font-style: italic;
+}
+
+/* Pseudo-elements */
+p::first-letter {
+  font-size: 2em;
+  font-weight: bold;
+  color: #023e8a;
+}
+
+p::first-line {
+  font-weight: 600;
+}

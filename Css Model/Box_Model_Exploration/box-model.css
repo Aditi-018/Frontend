@@ -1,0 +1,38 @@
+/* Visual representation of CSS Box Model */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f9fa;
+  color: #222;
+}
+
+header, footer {
+  text-align: center;
+  background: #0077b6;
+  color: white;
+  padding: 1rem;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+
+.box-model {
+  background: #90e0ef;
+  padding: 20px;
+  border: 10px solid #0077b6;
+  margin: 30px;
+  outline: 2px dashed #ffb703;
+  box-sizing: border-box;
+}
+
+.content {
+  background: white;
+  padding: 10px;
+  text-align: center;
+}
