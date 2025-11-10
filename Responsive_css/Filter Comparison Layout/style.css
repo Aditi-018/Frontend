@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+.comparison {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+img {
+  width: 100%;
+  border-radius: 8px;
+  transition: filter 0.4s;
+}
+
+/* Apply filter to right image */
+figure:nth-child(2) img {
+  filter: brightness(60%);
+}
+
+/* Hover removes filter */
+figure:nth-child(2):hover img {
+  filter: none;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+/* Stack below 700px */
+@media (max-width: 700px) {
+  .comparison {
+    flex-direction: column;
+  }
+}

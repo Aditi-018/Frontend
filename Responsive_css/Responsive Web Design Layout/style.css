@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #222;
+  color: white;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.features {
+  display: flex;
+  justify-content: space-around;
+  padding: 2rem;
+  gap: 20px;
+}
+
+.feature-box {
+  flex: 1;
+  background: #eee;
+  padding: 40px;
+  border-radius: 8px;
+  transition: transform 0.3s;
+  text-align: center;
+}
+
+.feature-box:hover {
+  transform: scale(1.05);
+}
+
+.footer {
+  text-align: center;
+  background: #333;
+  color: white;
+  padding: 1rem;
+}
+
+/* Stack vertically below 750px */
+@media (max-width: 750px) {
+  .features {
+    flex-direction: column;
+  }
+}

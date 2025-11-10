@@ -1,0 +1,38 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.principle {
+  background: #f2f2f2;
+  padding: 20px;
+  border-radius: 10px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.principle:hover {
+  background: linear-gradient(135deg, #3f51b5, #2196f3);
+  color: white;
+}
+
+code {
+  display: block;
+  margin-top: 10px;
+  background: rgba(0,0,0,0.05);
+  padding: 5px;
+  border-radius: 5px;
+}
+
+/* Single column below 600px */
+@media (max-width: 600px) {
+  .principles {
+    grid-template-columns: 1fr;
+  }
+}
