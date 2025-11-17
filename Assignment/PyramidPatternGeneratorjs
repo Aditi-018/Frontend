@@ -1,0 +1,25 @@
+"use strict";
+
+// ---- USER INPUT (default = 5) ----
+let rows = 5;  
+// Later you can replace this with readline() if needed.
+
+// ---- Pyramid Pattern ----
+// Logic: Outer loop controls row count
+// Inner loop prints stars
+
+console.log("=== Pyramid Pattern ===");
+
+for (let i = 1; i <= rows; i++) {
+    let line = "";
+    for (let j = 1; j <= i; j++) {
+        line += "* ";
+    }
+    console.log(line);
+}
+
+/*
+PART 1: Replace let → var
+Result: var becomes function-scoped; debugger will show reuse of loop variables.
+PART 2: "use strict" will throw errors if i or j are undeclared.
+*/
