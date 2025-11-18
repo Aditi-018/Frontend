@@ -1,0 +1,33 @@
+<!-- formBlocker.html -->
+<style>
+  .error { color: red; font-size: 0.9em; }
+  .success { color: green; font-weight: bold; }
+  .field { margin-bottom: 10px; }
+  input.invalid { border: 2px solid red; }
+</style>
+
+<form id="userForm" novalidate>
+  <div class="field">
+    <label>Name (required)</label><br>
+    <input type="text" id="fname"><br>
+    <span class="error" id="nameError"></span>
+  </div>
+
+  <div class="field">
+    <label>Email (required, must contain @)</label><br>
+    <input type="email" id="femail"><br>
+    <span class="error" id="emailError"></span>
+  </div>
+
+  <div class="field">
+    <label>Password (min 6 chars)</label><br>
+    <input type="password" id="fpass"><br>
+    <span class="error" id="passError"></span>
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+
+<div id="formMessage"></div>
+
+<script src="formBlocker.js"></script>

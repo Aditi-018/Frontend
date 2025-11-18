@@ -1,0 +1,12 @@
+body[data-theme="light"] {
+    background: white;
+    color: black;
+}
+body[data-theme="dark"] {
+    background: #222;
+    color: white;
+}
+body[data-theme="blue"] {
+    background: #0099ff;
+    color: white;
+}
