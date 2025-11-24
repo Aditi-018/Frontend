@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi jQuery Versions</title>
+
+    <!-- jQuery Version 1 -->
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+
+    <!-- noConflict stored -->
+    <script>
+        var jq1 = jQuery.noConflict(true);
+    </script>
+
+    <!-- jQuery Version 2 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        var jq2 = jQuery.noConflict(true);
+    </script>
+
+    <script src="MultiJQuery.js"></script>
+</head>
+
+<body>
+
+<main>
+    <h2>Dashboard</h2>
+
+    <div id="carousel">Carousel Widget</div>
+    <div id="notifications">Notification Popup</div>
+    <div id="widget1">Widget 1</div>
+    <div id="tooltip">Hover for tooltip</div>
+</main>
+
+</body>
+</html>
