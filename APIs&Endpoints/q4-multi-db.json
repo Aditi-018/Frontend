@@ -1,0 +1,23 @@
+{
+  "users": [
+    { "id": 1, "name": "User One" },
+    { "id": 2, "name": "User Two" },
+    { "id": 3, "name": "User Three" },
+    { "id": 4, "name": "User Four" },
+    { "id": 5, "name": "User Five" }
+  ],
+  "orders": [
+    { "id": 1, "total": 120.5 },
+    { "id": 2, "total": 40.0 },
+    { "id": 3, "total": 250.0 },
+    { "id": 4, "total": 15.75 },
+    { "id": 5, "total": 320.0 }
+  ],
+  "products": [
+    { "id": 1, "name": "Aurora Headphones" },
+    { "id": 2, "name": "Nimbus Bottle" },
+    { "id": 3, "name": "Solstice Backpack" },
+    { "id": 4, "name": "Comet Sleeve" },
+    { "id": 5, "name": "Pulse Mouse" }
+  ]
+}

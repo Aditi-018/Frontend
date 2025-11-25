@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    { "id": 1, "title": "Fix bug #232", "priority": "High", "completed": false },
+    { "id": 2, "title": "Write tests", "priority": "Medium", "completed": false },
+    { "id": 3, "title": "Design landing", "priority": "Low", "completed": true },
+    { "id": 4, "title": "Update docs", "priority": "Low", "completed": false },
+    { "id": 5, "title": "Release v1.2", "priority": "High", "completed": true }
+  ]
+}

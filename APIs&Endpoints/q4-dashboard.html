@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Q4 Multi-API Dashboard</title>
+  <style>
+    body{font-family:Arial;padding:20px}
+    .card{display:inline-block;border-radius:8px;padding:20px;margin:8px;min-width:160px;background:#f7f7f7;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .skeleton{background:#eaeaea;height:24px;width:80px;border-radius:4px;display:inline-block}
+    .warning{color:darkorange;margin-top:12px;display:none}
+  </style>
+</head>
+<body>
+  <h2>Dashboard</h2>
+  <div id="cards">
+    <div class="card"><div>Total users</div><div id="users"><span class="skeleton"></span></div></div>
+    <div class="card"><div>Total orders</div><div id="orders"><span class="skeleton"></span></div></div>
+    <div class="card"><div>Total products</div><div id="products"><span class="skeleton"></span></div></div>
+  </div>
+  <div id="warning" class="warning">Some data could not be loaded.</div>
+
+<script>
+const base = 'http://localhost:3004';
+
+function loadAll(){
+  const usersReq = fetch(base + '/users').then(r => r.ok ? r.json() : Promise.reject('users failed'));
+  const ordersReq = fetch(base + '/orders').then(r => r.ok ? r.json() : Promise.reject('orders failed'));
+  const productsReq = fetch(base + '/products').then(r => r.ok ? r.json() : Promise.reject('products failed'));
+
+  Promise.allSettled([usersReq, ordersReq, productsReq]).then(results => {
+    let anyFail = false;
+    // users
+    if (results[0].status === 'fulfilled'){
+      document.getElementById('users').textContent = results[0].value.length;
+    } else { anyFail = true; document.getElementById('users').textContent = '—'; }
+    // orders
+    if (results[1].status === 'fulfilled'){
+      document.getElementById('orders').textContent = results[1].value.length;
+    } else { anyFail = true; document.getElementById('orders').textContent = '—'; }
+    // products
+    if (results[2].status === 'fulfilled'){
+      document.getElementById('products').textContent = results[2].value.length;
+    } else { anyFail = true; document.getElementById('products').textContent = '—'; }
+
+    document.getElementById('warning').style.display = anyFail ? 'block' : 'none';
+  });
+}
+
+loadAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Q2 Employee Dashboard</title>
+  <style>
+    body{font-family:Arial;padding:20px}
+    table{width:100%;border-collapse:collapse}
+    td,th{padding:8px;border-bottom:1px solid #eee}
+    .toggle{cursor:pointer;padding:6px 12px;border-radius:20px;border:1px solid #ccc}
+    .active{background:#dff0d8}
+    .inactive{background:#f2dede}
+    #error{color:red;margin-top:12px;display:none}
+  </style>
+</head>
+<body>
+  <h2>Employee Status Dashboard</h2>
+  <table id="emp-table">
+    <thead><tr><th>Name</th><th>Status</th><th>Toggle</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div id="error"></div>
+
+<script>
+const API = 'http://localhost:3002/employees';
+
+function fetchEmployees() {
+  const xhr = new XMLHttpRequest();
+  xhr.open('GET', API);
+  xhr.onload = () => {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      const list = JSON.parse(xhr.responseText);
+      render(list);
+    } else {
+      showError('Failed to load employees');
+    }
+  };
+  xhr.onerror = () => showError('Network error while loading employees');
+  xhr.send();
+}
+
+function render(list){
+  const tbody = document.querySelector('#emp-table tbody');
+  tbody.innerHTML = '';
+  list.forEach(emp => {
+    const tr = document.createElement('tr');
+    const statusClass = emp.status === 'active' ? 'active' : 'inactive';
+    tr.innerHTML = `
+      <td>${escapeHtml(emp.name)}</td>
+      <td class="status ${statusClass}" data-id="${emp.id}">${escapeHtml(emp.status)}</td>
+      <td><button class="toggle" data-id="${emp.id}" data-status="${emp.status}">${emp.status === 'active' ? 'Set Inactive' : 'Set Active'}</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  attachToggles();
+}
+
+function attachToggles(){
+  document.querySelectorAll('.toggle').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.id;
+      const current = btn.dataset.status;
+      const newStatus = current === 'active' ? 'inactive' : 'active';
+      // optimistic UI update
+      const statusCell = document.querySelector(`.status[data-id="${id}"]`);
+      const prevText = statusCell.textContent;
+      const prevClass = statusCell.className;
+      statusCell.textContent = newStatus;
+      statusCell.className = 'status ' + (newStatus === 'active' ? 'active' : 'inactive');
+      btn.textContent = newStatus === 'active' ? 'Set Inactive' : 'Set Active';
+      btn.dataset.status = newStatus;
+
+      // send PATCH
+      const xhr = new XMLHttpRequest();
+      xhr.open('PATCH', `${API}/${id}`);
+      xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+      xhr.onload = () => {
+        if (!(xhr.status >= 200 && xhr.status < 300)) {
+          // revert
+          statusCell.textContent = prevText;
+          statusCell.className = prevClass;
+          btn.textContent = prevText === 'active' ? 'Set Inactive' : 'Set Active';
+          btn.dataset.status = prevText;
+          showError('Failed to update status. Reverted.');
+        }
+      };
+      xhr.onerror = () => {
+        statusCell.textContent = prevText;
+        statusCell.className = prevClass;
+        btn.textContent = prevText === 'active' ? 'Set Inactive' : 'Set Active';
+        btn.dataset.status = prevText;
+        showError('Network error while updating. Reverted.');
+      };
+      xhr.send(JSON.stringify({ status: newStatus }));
+    };
+  });
+}
+
+function showError(msg){
+  const e = document.getElementById('error');
+  e.textContent = msg;
+  e.style.display = 'block';
+  setTimeout(()=>{ e.style.display = 'none'; }, 5000);
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+fetchEmployees();
+</script>
+</body>
+</html>

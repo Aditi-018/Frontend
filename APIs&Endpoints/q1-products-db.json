@@ -1,0 +1,9 @@
+{
+  "products": [
+    { "id": 1, "name": "Aurora Headphones", "price": 79.99, "image": "https://placehold.co/80x80?text=Aurora" },
+    { "id": 2, "name": "Nimbus Water Bottle", "price": 19.5, "image": "https://placehold.co/80x80?text=Nimbus" },
+    { "id": 3, "name": "Solstice Backpack", "price": 59.0, "image": "https://placehold.co/80x80?text=Solstice" },
+    { "id": 4, "name": "Comet Laptop Sleeve", "price": 24.99, "image": "https://placehold.co/80x80?text=Comet" },
+    { "id": 5, "name": "Pulse Wireless Mouse", "price": 29.95, "image": "https://placehold.co/80x80?text=Pulse" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "timetable": [
+    { "id": 1, "day": "Monday", "subject": "Mathematics", "faculty": "Dr. A Kumar", "time": "09:00 - 10:00" },
+    { "id": 2, "day": "Monday", "subject": "Physics", "faculty": "Prof. S Rao", "time": "10:15 - 11:15" },
+    { "id": 3, "day": "Tuesday", "subject": "Chemistry", "faculty": "Dr. L Patel", "time": "09:00 - 10:00" },
+    { "id": 4, "day": "Wednesday", "subject": "Computer Science", "faculty": "Ms. R Iyer", "time": "11:30 - 12:30" },
+    { "id": 5, "day": "Friday", "subject": "English", "faculty": "Mr. D Singh", "time": "13:00 - 14:00" }
+  ]
+}

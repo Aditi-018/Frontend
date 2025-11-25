@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Q6 Registration</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <style>
+    body{font-family:Arial;padding:20px}
+    input{display:block;margin:8px 0;padding:8px;width:300px}
+    .msg{margin-top:8px}
+  </style>
+</head>
+<body>
+  <h2>User Registration</h2>
+  <form id="reg">
+    <input id="name" placeholder="Full name" required/>
+    <input id="email" placeholder="Email" type="email" required/>
+    <input id="password" placeholder="Password" type="password" required/>
+    <button type="submit">Register</button>
+  </form>
+  <div id="msg" class="msg"></div>
+
+<script>
+const API = 'http://localhost:3006/users';
+
+document.getElementById('reg').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!email) return showMsg('Enter a valid email', true);
+  showMsg('Checking email...');
+  // check duplicate
+  axios.get(API, { params: { email } })
+    .then(res => {
+      if (res.data && res.data.length > 0) {
+        showMsg('Email already registered.', true);
+      } else {
+        // submit
+        showMsg('Registering...');
+        axios.post(API, { name, email, password })
+          .then(r => showMsg('Registration successful!'))
+          .catch(err => showMsg('Registration failed.', true));
+      }
+    })
+    .catch(err => showMsg('Error checking email.', true));
+});
+
+function showMsg(text, isError){
+  const el = document.getElementById('msg');
+  el.textContent = text;
+  el.style.color = isError ? 'red' : 'green';
+}
+</script>
+</body>
+</html>

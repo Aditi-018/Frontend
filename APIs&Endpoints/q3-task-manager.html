@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Q3 Task Manager</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body{font-family:Arial;padding:20px}
+    .task{display:flex;align-items:center;gap:12px;padding:8px;border-bottom:1px solid #eee}
+    .completed{opacity:0.6;text-decoration:line-through}
+  </style>
+</head>
+<body>
+  <h2>Task Manager</h2>
+  <label>Filter:
+    <select id="filter">
+      <option value="">All</option>
+      <option value="priority=Low">Low Priority</option>
+      <option value="priority=Medium">Medium Priority</option>
+      <option value="priority=High">High Priority</option>
+      <option value="completed=true">Completed</option>
+    </select>
+  </label>
+  <div id="tasks"></div>
+
+<script>
+$(function(){
+  const API = 'http://localhost:3003/tasks';
+
+  function load(query){
+    const data = {};
+    if (query) {
+      // query is like "priority=Low" or "completed=true"
+      const parts = query.split('=');
+      data[parts[0]] = parts[1];
+    }
+    $.ajax({
+      url: API,
+      data,
+      success: function(list){
+        render(list);
+      },
+      error: function(){ $('#tasks').html('<div>Error loading tasks</div>'); }
+    });
+  }
+
+  function render(list){
+    const $c = $('#tasks').empty();
+    list.forEach(t => {
+      const checked = t.completed ? 'checked' : '';
+      const cls = t.completed ? 'completed' : '';
+      const $row = $(`
+        <div class="task ${cls}" data-id="${t.id}">
+          <input type="checkbox" class="toggle" ${checked}/>
+          <div style="flex:1"><strong>${escapeHtml(t.title)}</strong><div>Priority: ${t.priority}</div></div>
+        </div>
+      `);
+      $c.append($row);
+    });
+    attachListeners();
+  }
+
+  function attachListeners(){
+    $('.toggle').off('change').on('change', function(){
+      const $task = $(this).closest('.task');
+      const id = $task.data('id');
+      const newVal = $(this).is(':checked');
+      // optimistic UI
+      $task.toggleClass('completed', newVal);
+      $.ajax({
+        url: API + '/' + id,
+        method: 'PATCH',
+        contentType: 'application/json',
+        data: JSON.stringify({ completed: newVal }),
+        success: function(){ /* ok */ },
+        error: function(){
+          // revert UI
+          $task.toggleClass('completed', !newVal);
+          $task.find('.toggle').prop('checked', !newVal);
+          alert('Failed to update task.');
+        }
+      });
+    });
+  }
+
+  $('#filter').on('change', function(){
+    const q = $(this).val();
+    load(q);
+  });
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+  // initial load all
+  load('');
+});
+</script>
+</body>
+</html>
+
